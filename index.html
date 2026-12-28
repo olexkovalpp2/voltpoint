@@ -11,6 +11,8 @@ h1{text-align:center;color:#3ecf8e}
 h2{margin:8px 0;font-size:1.2rem}
 .card{background:#1a2320;border-radius:18px;padding:16px;margin-bottom:12px}
 .btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font:600 1rem system-ui;padding:14px;margin-top:10px;border:0;border-radius:14px;background:#3ecf8e;color:#08130d}
+.card img{display:block;width:100%;height:220px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:8px}
+.price{font-size:1.4rem;font-weight:700;color:#3ecf8e;margin:6px 0}
 .alt{background:#26332e;color:#eaf2ee}
 </style>
 </head>
@@ -24,6 +26,10 @@ const items=[
 ["River 2 Pro","EcoFlow",768,800,["X-Boost до 1600 Вт","Зарядка ~70 хв","Вага 7,8 кг"]],
 ["River 2 Max","EcoFlow",512,500,["X-Boost до 1000 Вт","Зарядка ~60 хв","Вага 6,1 кг"]],
 ["P2001E Pro","Oukitel",2048,3200,["Пікова 6400 Вт","Функція UPS","Керування через застосунок"]]];
+// ЦІНИ в гривнях: замініть 0 на свою ціну
+const prices={"Delta 3":29500,"Delta 3 Classic":0,"River 2 Pro":0,"River 2 Max":18800,"P2001E Pro":0};
+// ФОТО: файли мають лежати поруч з index.html
+const photos={"Delta 3":"delta3.jpg","Delta 3 Classic":"delta3classic.jpg","River 2 Pro":"river2pro.jpg","River 2 Max":"river2max.jpg","P2001E Pro":"p2001e.jpg"};
 const devs=[["📶 Роутер",15,15],["💻 Ноутбук",65,65],["💡 Світло",20,20],["📺 Телевізор",100,100],["🧊 Холодильник",150,50],["☕ Чайник",2000,25]];
 const pay="Нова пошта: передоплата 500 грн, вона входить у вартість (наприклад, ціна 30 000 грн: передоплата 500 грн, на пошті 29 500 грн). При відмові на пошті 500 грн покривають доставку. Несправний товар: передоплату повертаємо. Самовивіз: без передоплати.";
 const chat=t=>"https://t.me/gorilaframe?text="+encodeURIComponent(t);
@@ -36,7 +42,7 @@ show(`<button class="btn" onclick="catalog()">🔋 Каталог станцій
 <button class="btn alt" onclick="faq()">❓ Інші питання</button>`);
 }
 function catalog(){
-show(items.map(([m,b,wh,w,x],i)=>`<div class="card"><h2>${b} ${m}</h2>🔋 ${wh} Wh<br>🔌 ${w} Вт<br>${x.map(e=>"✔️ "+e).join("<br>")}<br>✅ Нова, в наявності<br>🛡 Гарантія 1 рік від виробника<button class="btn" onclick="order(${i})">🛒 Замовити</button></div>`).join("")+back);
+show(items.map(([m,b,wh,w,x],i)=>`<div class="card"><img src="${photos[m]}" alt="${b} ${m}" onerror="this.remove()"><h2>${b} ${m}</h2><div class="price">${prices[m]?prices[m].toLocaleString("uk-UA")+" грн":"Ціну уточнюйте"}</div>🔋 ${wh} Wh<br>🔌 ${w} Вт<br>${x.map(e=>"✔️ "+e).join("<br>")}<br>✅ Нова, в наявності<br>🛡 Гарантія 1 рік від виробника<button class="btn" onclick="order(${i})">🛒 Замовити</button></div>`).join("")+back);
 }
 function order(i){
 const n=items[i][1]+" "+items[i][0];
