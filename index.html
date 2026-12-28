@@ -31,6 +31,17 @@ ul{padding-left:20px;margin:10px 0}
 .btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font:600 1rem system-ui;padding:14px;margin-top:10px;border:0;border-radius:14px;background:var(--green);color:#08130d}
 .alt{background:#26332e;color:var(--text)}
 button{cursor:pointer}
+body{background:radial-gradient(120% 45% at 50% 0,#173a2b,var(--bg) 70%) no-repeat,var(--bg);min-height:100vh}
+h1{letter-spacing:-.02em}
+.hero{text-align:center;padding:14px 0 10px}
+.hero b{display:block;font-size:1.9rem;line-height:1.15;margin-bottom:8px}
+.hero span{color:var(--mute)}
+.card{border:1px solid var(--line)}
+.product{position:relative;box-shadow:0 12px 30px #0006}
+.product:active,.btn:active{transform:scale(.98)}
+.product>img{height:270px}
+.badge{position:absolute;top:12px;left:12px;background:var(--green);color:#08130d;font:700 .8rem system-ui;padding:5px 11px;border-radius:20px}
+.btn{transition:transform .1s}
 </style>
 </head>
 <body>
@@ -53,7 +64,7 @@ const chat=t=>"https://t.me/gorilaframe?text="+encodeURIComponent(t);
 const back=`<button class="btn alt" onclick="home()">⬅️ Назад</button>`;
 const show=h=>{app.innerHTML=h;scrollTo(0,0)};
 function home(){
-show(`<button class="btn" onclick="catalog()">🔋 Каталог станцій</button>
+show(`<div class="hero"><b>Світло є, навіть коли його немає</b><span>Зарядні станції у Львові та з доставкою Новою поштою</span></div><button class="btn" onclick="catalog()">🔋 Каталог станцій</button>
 <button class="btn" onclick="pick()">🤔 Не знаєш, яка підійде? Допоможемо</button>
 <a class="btn alt" href="${chat("Привіт! Потрібна підтримка: ")}">🛠 Підтримка</a>
 <button class="btn alt" onclick="faq()">❓ Інші питання</button>`);
@@ -61,7 +72,7 @@ show(`<button class="btn" onclick="catalog()">🔋 Каталог станцій
 const img=(f,i)=>`<img src="${f}" alt="${items[i][1]} ${items[i][0]}" onerror="this.remove()">`;
 const price=m=>`<div class="price">${prices[m]?prices[m].toLocaleString("uk-UA")+" грн":"Ціну уточнюйте"}</div>`;
 function catalog(){
-show(items.map(([m,b,wh,w],i)=>`<div class="card product" onclick="station(${i})">${photos[m]?img(photos[m][0],i):""}<div class="body"><h2>${b} ${m}</h2>${price(m)}<div class="meta">${wh} Wh, ${w} Вт, в наявності</div><button class="btn">Переглянути</button></div></div>`).join("")+back);
+show(items.map((x,i)=>[...x,i]).sort((a,c)=>!!prices[c[0]]-!!prices[a[0]]).map(([m,b,wh,w,,i])=>`<div class="card product" onclick="station(${i})"><span class="badge">В наявності</span>${photos[m]?img(photos[m][0],i):""}<div class="body" style="${photos[m]?"":"padding-top:52px"}"><h2>${b} ${m}</h2>${price(m)}<div class="meta">${wh} Wh, ${w} Вт, в наявності</div><button class="btn">Переглянути</button></div></div>`).join("")+back);
 }
 function slide(d){const t=document.querySelector(".track");t.scrollBy({left:d*t.clientWidth,behavior:"smooth"})}
 function count(t){document.querySelector(".count").textContent=Math.round(t.scrollLeft/t.clientWidth)+1+" / "+t.children.length}
