@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltPoint: каталог станцій</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#14201b;--acc:#0b7a4b}
+@media (prefers-color-scheme:dark){:root{--bg:#101513;--card:#1a221f;--ink:#e9efec;--acc:#168a5a}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:460px;margin:auto}
+article{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0;font-size:1.15rem}
+ul{list-style:none;padding:0;font-size:1.05rem}
+li{padding:5px 0;border-bottom:1px solid var(--bg)}
+button{font:inherit;border:1px solid var(--acc);border-radius:20px;padding:7px 14px;background:transparent;color:var(--ink);margin:0 6px 12px 0}
+.buy{width:100%;background:var(--acc);color:#fff;margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>⚡ VoltPoint</h1>
+<nav id="nav"></nav>
+<div id="list"></div>
+</main>
+<script>
+const items=[
+["EcoFlow","Delta 3",1024,1800,["X-Boost: до 2400 Вт","Зарядка від мережі: ~56 хв","Сонячні панелі: до 500 Вт"]],
+["EcoFlow","Delta 3 Classic",1024,1800,["X-Boost: до 2400 Вт","UPS: ~10 мс","Вага: ~12 кг"]],
+["EcoFlow","River 2 Pro",768,800,["X-Boost: до 1600 Вт","Зарядка від мережі: ~70 хв","Сонячні панелі: до 220 Вт","Вага: 7,8 кг"]],
+["EcoFlow","River 2 Max",512,500,["X-Boost: до 1000 Вт","Зарядка від мережі: ~60 хв","Сонячні панелі: до 220 Вт","Вага: 6,1 кг"]],
+["Oukitel","P2001E Pro",2048,3200,["Пікова потужність: 6400 Вт","Функція UPS","Керування через застосунок"]]];
+const nav=document.getElementById("nav"),list=document.getElementById("list");
+function show(f){
+  nav.innerHTML="";list.innerHTML="";
+  for(const b of ["Усі","EcoFlow","Oukitel"]){
+    const x=document.createElement("button");
+    x.textContent=b;x.onclick=()=>show(b);nav.append(x);
+  }
+  for(const [brand,model,wh,w,extra] of items){
+    if(f!=="Усі"&&f!==brand)continue;
+    const a=document.createElement("article");
+    a.innerHTML=`<h2>${brand} ${model}</h2><ul><li>🔋 Ємність: <b>${wh} Wh</b></li><li>🔌 Потужність: <b>${w} Вт</b></li>${extra.map(e=>`<li>${e}</li>`).join("")}</ul><p>✅ Нова, в наявності · 💰 Ціна: уточнюйте</p><button class="buy">Замовити</button>`;
+    a.querySelector(".buy").onclick=()=>alert("Скоро тут буде замовлення");
+    list.append(a);
+  }
+}
+show("Усі");
+</script>
+</body>
+</html>
