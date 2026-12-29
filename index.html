@@ -55,9 +55,10 @@ const items=[
 ["River 2 Max","EcoFlow",512,500,["X-Boost до 1000 Вт","Зарядка ~60 хв","Вага 6,1 кг"]],
 ["P2001E Pro","Oukitel",2048,3200,["Пікова 6400 Вт","Функція UPS","Керування через застосунок"]]];
 // ЦІНИ в гривнях: замініть 0 на свою ціну
-const prices={"Delta 3":29500,"Delta 3 Classic":0,"River 2 Pro":0,"River 2 Max":18800,"P2001E Pro":0};
-// ФОТО: файли мають лежати поруч з index.html
-const photos={"Delta 3":["delta3-1.jpg","delta3-2.jpg","delta3-3.jpg"],"River 2 Max":["river2max-1.jpg","river2max-2.jpg"]};
+const prices={"Delta 3":29500,"Delta 3 Classic":28900,"River 2 Pro":23500,"River 2 Max":18800,"P2001E Pro":39500};
+// ФОТО: файли поруч з index.html, назви: префікс-1.jpg ... префікс-5.jpg
+const files={"Delta 3":"delta3","Delta 3 Classic":"delta3classic","River 2 Pro":"river2pro","River 2 Max":"river2max","P2001E Pro":"p2001e"};
+const photos={};
 const devs=[["📶 Роутер",15,15],["💻 Ноутбук",65,65],["💡 Світло",20,20],["📺 Телевізор",100,100],["🧊 Холодильник",150,50],["☕ Чайник",2000,25]];
 const pay="Передоплата 500 грн (входить у ціну). При відмові не повертається, за несправний товар повертаємо. Самовивіз без передоплати.";
 const chat=t=>"https://t.me/gorilaframe?text="+encodeURIComponent(t);
@@ -112,7 +113,11 @@ show(`<div class="card"><h2>🛡 Гарантія</h2>1 рік від вироб
 <div class="card"><h2>💳 Оплата</h2>${pay}</div>
 <a class="btn" href="${chat("Привіт! Маю питання: ")}">✍️ Поставити питання</a>${back}`);
 }
-home();
+const exists=f=>new Promise(r=>{const i=new Image();i.onload=()=>r(f);i.onerror=()=>r(null);i.src=f});
+Promise.all(Object.entries(files).map(async([m,p])=>{
+const list=(await Promise.all([1,2,3,4,5].map(n=>exists(`${p}-${n}.jpg`)))).filter(Boolean);
+if(list.length)photos[m]=list;
+})).then(home);
 </script>
 </body>
 </html>
